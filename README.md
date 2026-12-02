@@ -73,8 +73,8 @@ Cada app trae 7 días de prueba gratis y licencia de por vida.
   [⬇ APK](https://github.com/nachosumo-droid/apps/releases/download/sumoretro-v1.0.3-web/SumoRetro-1.0.3-web.apk) (v1.0.3) · [página](https://nachosumo-droid.github.io/apps/apps/sumoretro.html)
 - **📄 Sumo PDF** v1.0.1 — Lector y editor de PDF: abrí cualquier PDF, buscá, seleccioná y copiá texto, resaltá, firmá, completá formularios, organizá páginas y exportá a TXT.  
   [⬇ APK](https://github.com/nachosumo-droid/apps/releases/download/sumopdf-v1.0.1-web/SumoPDF-1.0.1-web.apk) (v1.0.1) · [página](https://nachosumo-droid.github.io/apps/apps/sumopdf.html)
-- **🎬 SumoClip** v1.0.0 — Editor de video para el celular: cortá y recortá, uní varios clips, cambiá la velocidad, quitá el audio, aplicá filtros y exportá listo para WhatsApp, Instagram o Reels.  
-  [⬇ APK](https://github.com/nachosumo-droid/apps/releases/download/sumoclip-v1.0.0-web/SumoClip-1.0.0-web.apk) (v1.0.0) · [página](https://nachosumo-droid.github.io/apps/apps/sumoclip.html)
+- **🎬 SumoClip** v1.1.0 — Editor de video para el celular: cortá, uní, cambiá la velocidad, aplicá filtros, texto y música, y exportá listo para WhatsApp, Instagram o Reels. También GIF, audio, mejora de nitidez y cambio de cara en clips cortos.  
+  [⬇ APK](https://github.com/nachosumo-droid/apps/releases/download/sumoclip-v1.1.0-web/SumoClip-1.1.0-web.apk) (v1.1.0) · [página](https://nachosumo-droid.github.io/apps/apps/sumoclip.html)
 
 ## Juegos
 
