@@ -75,6 +75,9 @@ Cada app trae 7 días de prueba gratis y licencia de por vida.
   [⬇ APK](https://github.com/nachosumo-droid/apps/releases/download/sumopdf-v1.0.1-web/SumoPDF-1.0.1-web.apk) (v1.0.1) · [página](https://nachosumo-droid.github.io/apps/apps/sumopdf.html)
 - **🎬 SumoClip** v1.1.0 — Editor de video para el celular: cortá, uní, cambiá la velocidad, aplicá filtros, texto y música, y exportá listo para WhatsApp, Instagram o Reels. También GIF, audio, mejora de nitidez y cambio de cara en clips cortos.  
   [⬇ APK](https://github.com/nachosumo-droid/apps/releases/download/sumoclip-v1.1.0-web/SumoClip-1.1.0-web.apk) (v1.1.0) · [página](https://nachosumo-droid.github.io/apps/apps/sumoclip.html)
+- **🔍 SumoLente** v1.0.0 — Traductor con realidad aumentada: apuntás la cámara a una revista, un libro o un papel y la traducción aparece encima del texto, en su lugar. Exportá a PDF o TXT, mirá las fotos de la página en 3D, usá la lupa, escuchá el texto, identificá objetos y leé códigos QR.  
+  [⬇ APK](https://github.com/nachosumo-droid/apps/releases/download/sumolente-v1.0.0-web/SumoLente-1.0.0-web.apk) (v1.0.0) · [página](https://nachosumo-droid.github.io/apps/apps/sumolente.html)
+- **SumoRadio** — Radio por internet para el celular y la TV: primero las radios de tu ciudad y tu provincia, después las más escuchadas del país. Sigue sonando en segundo plano, guarda favoritas y trae el despertador «Buen día» con la radio, el clima y las noticias del día. · [página](https://nachosumo-droid.github.io/apps/apps/sumoradio.html)
 
 ## Juegos
 

@@ -371,6 +371,17 @@
       ],
       "venta": true,
       "descarga": "https://github.com/nachosumo-droid/apps/releases/download/sumoclip-v1.1.0-web/SumoClip-1.1.0-web.apk"
+    },
+    {
+      "id": "sumolente",
+      "nombre": "SumoLente",
+      "precioARS": 5999,
+      "paquetes": [
+        "ar.nacho.sumolente",
+        "ar.nacho.sumolente.web"
+      ],
+      "venta": true,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/sumolente-v1.0.0-web/SumoLente-1.0.0-web.apk"
     }
   ]
 }
