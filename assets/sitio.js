@@ -61,7 +61,9 @@
    const a=cfg.apps.find(x=>x.id===b.dataset.comprar);
    if(!(cfg.ventasActivas&&a&&a.venta)){aviso("Esta app todavía no está a la venta. Muy pronto vas a poder probarla y comprarla desde acá.");return}
    const pkgs=a.paquetes||[];
-   const pkg=pkgs.find(p=>/\.web$/.test(p))||pkgs[0];
+   // data-paquete: apps con versión de celular y de TV separadas (cada una con su propia licencia).
+   const elegido=b.dataset.paquete;
+   const pkg=(elegido&&pkgs.includes(elegido))?elegido:(pkgs.find(p=>/\.web$/.test(p))||pkgs[0]);
    const srv=(cfg.servidorLicencias||"").replace(/\/$/,"");
    const dev=pkg&&devId(pkg);
    if(!pkg||!srv||!dev){aviso("No se pudo iniciar el pago. Probá de nuevo o comprá desde la app en «Activar».");return}
