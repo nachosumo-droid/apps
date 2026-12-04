@@ -393,6 +393,17 @@
       ],
       "venta": true,
       "descarga": "https://github.com/nachosumo-droid/apps/releases/download/sumoradio-v1.0.3-web/SumoRadio-1.0.3-web.apk"
+    },
+    {
+      "id": "sumomp3",
+      "nombre": "SumoMP3",
+      "precioARS": 4999,
+      "paquetes": [
+        "ar.nacho.sumomp3",
+        "ar.nacho.sumomp3.web"
+      ],
+      "venta": true,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/sumomp3-v1.0.0-web/SumoMP3-1.0.0-web.apk"
     }
   ]
 }
