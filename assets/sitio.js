@@ -1,7 +1,19 @@
 // Precios y botón Comprar: todo sale de config/precios.json (fuente única).
 (async()=>{
  const raiz=document.documentElement.dataset.raiz||".";
- const aviso=(t)=>{const m=document.getElementById("msg-compra");if(!m)return;m.hidden=false;m.textContent=t;try{m.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}};
+ const aviso=(t,reintentar)=>{
+  const m=document.getElementById("msg-compra");if(!m)return;
+  m.hidden=false;m.textContent="";
+  m.append(document.createTextNode(t));
+  if(reintentar){
+    const b=document.createElement("button");
+    b.type="button";b.className="btn";b.style.marginLeft="8px";
+    b.textContent="Probar de nuevo";
+    b.addEventListener("click",()=>{m.hidden=true;const c=document.querySelector("[data-comprar]");if(c)c.click();});
+    m.append(b);
+  }
+  try{m.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}
+ };
  const devId=pkg=>{
   const k="ss_dev:"+pkg;
   try{const g=localStorage.getItem(k);if(g&&/^[a-f0-9]{32,64}$/.test(g))return g}catch(e){}
@@ -49,7 +61,11 @@
      const d=await r.json();
      if(d&&d.encontrada&&d.codigo){clearInterval(t);mostrar(d.codigo);return}
     }catch(e){}
-    if(n>=15)clearInterval(t);
+    if(n>=30){
+     clearInterval(t);
+     const e=document.getElementById("codigo-espera");
+     if(e) e.textContent="Todavía no encontramos el código. Tocá «Activar» → «Ya pagué: buscar mi licencia» en la app del equipo donde la vas a usar. Si igual no aparece, escribinos desde Contacto con el mail con el que pagaste y te lo mandamos.";
+    }
    };
    const t=setInterval(tick,2000);tick();
   }
@@ -76,8 +92,8 @@
     const r=await fetch(srv+"/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(canal?{app:pkg,device_id:dev,ref:canal}:{app:pkg,device_id:dev})});
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.init_point){location.href=d.init_point;return}
-    aviso(d.mensaje||"No se pudo abrir Mercado Pago. Probá de nuevo o comprá desde la app en «Activar».");
-   }catch(e){aviso("No se pudo abrir Mercado Pago. Revisá la conexión y probá de nuevo.")}
+    aviso(d.mensaje||"No se pudo abrir Mercado Pago. Tocá «Probar de nuevo» o comprá desde la app en «Activar». Si sigue fallando, escribinos desde Contacto.", true);
+   }catch(e){aviso("No se pudo abrir Mercado Pago. Revisá la conexión y tocá «Probar de nuevo». Si sigue fallando, escribinos desde Contacto.", true)}
    finally{delete b.dataset.busy}
   });
  }
