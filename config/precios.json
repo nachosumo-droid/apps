@@ -408,13 +408,14 @@
     {
       "id": "xeneize-blocks",
       "nombre": "Xeneize Blocks",
-      "precioARS": 3999,
+      "precioARS": 0,
       "paquetes": [
         "ar.nacho.xeneizeblocks",
         "ar.nacho.xeneizeblocks.web"
       ],
-      "venta": true,
-      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/xeneize-blocks-v1.0.2-web/XeneizeBlocks-1.0.2-web.apk"
+      "venta": false,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/xeneize-blocks-v1.0.3-web/XeneizeBlocks-1.0.3-web.apk",
+      "gratis": true
     }
   ]
 }

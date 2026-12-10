@@ -286,3 +286,9 @@ footer .arrep-trust{margin:0;font-size:12px;line-height:1.45;color:var(--txt2);m
 /* Botones de compra por versión (celular/TV): en pantallas angostas el precio baja a su propio renglón */
 .btn.mp-grande .mp-lab,.btn.mp-grande .mp-pr{white-space:nowrap}
 @media(max-width:520px){.btn.mp-grande:has(.mp-lab){flex-direction:column;gap:2px}}
+
+/* === Xeneize Blocks gratis (1.0.3) === */
+.tag.gratis{background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;font-weight:800;letter-spacing:.06em;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset}
+.tag.gratis.grande{font-size:15px;padding:5px 14px}
+.precio.gratis-linea{color:#22c55e}
+.gratis-destacado{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#22c55e;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.45);border-radius:12px;padding:8px 14px;margin:12px 0 0}
