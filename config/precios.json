@@ -11,7 +11,7 @@
     {
       "id": "launcher-tv",
       "nombre": "Launcher TV",
-      "precioARS": 9999,
+      "precioARS": 12999,
       "paquetes": [
         "ar.nacho.launcher"
       ],
