@@ -404,6 +404,17 @@
       ],
       "venta": true,
       "descarga": "https://github.com/nachosumo-droid/apps/releases/download/sumomp3-v1.0.0-web/SumoMP3-1.0.0-web.apk"
+    },
+    {
+      "id": "xeneize-blocks",
+      "nombre": "Xeneize Blocks",
+      "precioARS": 3999,
+      "paquetes": [
+        "ar.nacho.xeneizeblocks",
+        "ar.nacho.xeneizeblocks.web"
+      ],
+      "venta": true,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/xeneize-blocks-v1.0.0-web/XeneizeBlocks-1.0.0-web.apk"
     }
   ]
 }
