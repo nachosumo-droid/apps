@@ -299,12 +299,13 @@
     {
       "id": "agenda-digital-90s",
       "nombre": "Agenda Digital 90s",
-      "precioARS": 3999,
+      "precioARS": 0,
       "paquetes": [
         "ar.nacho.agenda90s.web"
       ],
-      "venta": true,
-      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/agenda-digital-90s-v1.1.6-web/Agenda-Digital-90s-1.1.6-web.apk"
+      "venta": false,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/agenda-digital-90s-v1.1.7-web/AgendaDigital90s-1.1.7-web.apk",
+      "gratis": true
     },
     {
       "id": "gordi",
