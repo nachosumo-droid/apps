@@ -417,6 +417,17 @@
       "venta": false,
       "descarga": "https://github.com/nachosumo-droid/apps/releases/download/xeneize-blocks-v1.0.4-web/XeneizeBlocks-1.0.4-web.apk",
       "gratis": true
+    },
+    {
+      "id": "sumoenvios",
+      "nombre": "SumoEnvíos",
+      "precioARS": 14999,
+      "paquetes": [
+        "ar.nacho.sumoenvios",
+        "ar.nacho.sumoenvios.web"
+      ],
+      "venta": true,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/sumoenvios-v1.0.8-web/SumoEnvios-1.0.8-web.apk"
     }
   ]
 }
