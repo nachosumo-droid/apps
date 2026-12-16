@@ -428,6 +428,17 @@
       ],
       "venta": true,
       "descarga": "https://github.com/nachosumo-droid/apps/releases/download/sumoenvios-v1.0.8-web/SumoEnvios-1.0.8-web.apk"
+    },
+    {
+      "id": "sumonivel",
+      "nombre": "SumoNivel",
+      "precioARS": 2999,
+      "paquetes": [
+        "ar.nacho.sumonivel",
+        "ar.nacho.sumonivel.web"
+      ],
+      "venta": true,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/sumonivel-v1.0.0-web/SumoNivel-1.0.0-web.apk"
     }
   ]
 }
