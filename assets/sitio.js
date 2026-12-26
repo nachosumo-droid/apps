@@ -55,6 +55,26 @@
      if(a&&live)pintarPrecio(el,a.precioARS,live);
     }
    }
+   // Botón «Disponible en Google Play»: se muestra sólo si en el panel la app está «En Producción» con link de Play.
+   try{
+    const pm=location.pathname.match(/\/apps\/([a-z0-9-]+)\.html$/);
+    const slug=pm?pm[1]:"";
+    const pa=slug&&sc&&sc.play_apps?sc.play_apps[slug]:null;
+    if(pa&&pa.status==="production"&&/^https:\/\/play\.google\.com\//i.test(pa.play_url||"")&&!document.getElementById("ss-google-play")){
+     const ya=[...document.querySelectorAll('a[href*="play.google.com/store/apps/details"]')].some(a=>a.href===pa.play_url);
+     const zona=document.querySelector(".descargas")||document.querySelector(".acciones");
+     if(!ya&&zona){
+      const w=document.createElement("div");
+      w.className="descargas";w.id="ss-google-play";w.style.marginTop="10px";
+      const a=document.createElement("a");
+      a.className="btn";a.href=pa.play_url;a.target="_blank";a.rel="noopener";
+      a.style.cssText="display:inline-flex;align-items:center;gap:10px;background:#01875f;color:#fff;border-color:transparent;font-weight:700";
+      a.innerHTML='<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path fill="#fff" d="M1 1.6v18.8c0 .5.5.8.9.5l10.3-9.4c.3-.3.3-.7 0-1L1.9 1.1C1.5.8 1 1.1 1 1.6z" opacity=".95"/><path fill="#fff" d="M13.4 9.6l2.9-2.6-12.5-6.3c-.3-.2-.7 0-.6.3l10.2 8.6z" opacity=".8"/><path fill="#fff" d="M13.4 12.4L3.2 21c-.1.3.3.5.6.3l12.5-6.3-2.9-2.6z" opacity=".8"/><path fill="#fff" d="M17.2 7.6l-2.6 2.4-.1.1-.1.9.1.9.1.1 2.6 2.4c1-.6 1-4.2 0-5.8z" opacity=".65"/></svg><span>Disponible en Google Play</span>';
+      w.appendChild(a);
+      zona.parentNode.insertBefore(w,zona.nextSibling);
+     }
+    }
+   }catch(e){}
    const b=sc&&sc.banner;
    if(b&&b.enabled&&b.text){
     let closed="";try{closed=sessionStorage.getItem("ss_banner_closed")||""}catch(e){}
