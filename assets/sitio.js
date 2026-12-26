@@ -27,7 +27,64 @@
   return;
  }
  const fmt=n=>"$ "+Number(n).toLocaleString("es-AR")+" ARS";
- for(const el of document.querySelectorAll("[data-precio]")){const a=cfg.apps.find(x=>x.id===el.dataset.precio);if(a)el.innerHTML=fmt(a.precioARS)+' <small>pago único</small>'}
+ const fmtShort=n=>"$ "+Number(n).toLocaleString("es-AR");
+ const pintarPrecio=(el,baseARS,live)=>{
+  const normal=(live&&Number(live.price_ars)>0)?Number(live.price_ars):Number(baseARS);
+  if(live&&live.promo_active&&Number(live.promo_price_ars)>0){
+   const badge=(live.badge||"OFERTA").replace(/[<>&"]/g,"");
+   el.innerHTML='<s style="opacity:.62;font-weight:500;margin-right:6px">'+fmtShort(normal)+'</s><strong style="color:#ff7849">'+fmt(live.promo_price_ars)+'</strong> <span style="display:inline-block;background:#e84830;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;vertical-align:middle;margin-left:4px">'+badge+'</span> <small>pago único</small>';
+   return;
+  }
+  el.innerHTML=fmt(normal)+' <small>pago único</small>';
+ };
+ for(const el of document.querySelectorAll("[data-precio]")){const a=cfg.apps.find(x=>x.id===el.dataset.precio);if(a)pintarPrecio(el,a.precioARS,null)}
+ // Configuración en vivo desde el servidor de licencias (precios, promos relámpago y barra de anuncio). Si falla, quedan los precios estáticos.
+ (async()=>{
+  const srv=(cfg.servidorLicencias||"https://licencias-apps.nachosumo.workers.dev").replace(/\/$/,"");
+  const ctl=typeof AbortController!=="undefined"?new AbortController():null;
+  const tm=ctl?setTimeout(()=>ctl.abort(),4000):null;
+  try{
+   const r=await fetch(srv+"/api/site-config",{cache:"no-cache",mode:"cors",signal:ctl?ctl.signal:undefined});
+   if(!r.ok)return;
+   const sc=await r.json();
+   if(sc&&sc.prices){
+    for(const el of document.querySelectorAll("[data-precio]")){
+     const id=el.dataset.precio;
+     const a=cfg.apps.find(x=>x.id===id);
+     const live=sc.prices[id];
+     if(a&&live)pintarPrecio(el,a.precioARS,live);
+    }
+   }
+   const b=sc&&sc.banner;
+   if(b&&b.enabled&&b.text){
+    let closed="";try{closed=sessionStorage.getItem("ss_banner_closed")||""}catch(e){}
+    if(closed!==b.text&&!document.getElementById("ss-live-banner")){
+     const bar=document.createElement("div");
+     bar.id="ss-live-banner";
+     bar.setAttribute("role","region");
+     bar.setAttribute("aria-label","Anuncio");
+     const bg=/^#[0-9a-fA-F]{6}$/.test(b.bg||"")?b.bg:"#e84830";
+     bar.style.cssText="background:"+bg+";color:#fff;font:600 13.5px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:9px 38px 9px 14px;text-align:center;position:relative;z-index:900;box-shadow:0 2px 10px rgba(0,0,0,.25)";
+     if(b.link&&/^(https?:\/\/|#|apps\/[a-z0-9-]+\.html)/i.test(b.link)){
+      const a=document.createElement("a");
+      a.href=b.link;
+      if(/^https?:\/\//i.test(b.link)){a.target="_blank";a.rel="noopener"}
+      a.style.cssText="color:#fff;text-decoration:underline;text-underline-offset:3px";
+      a.textContent=b.text;
+      bar.appendChild(a);
+     }else{
+      bar.appendChild(document.createTextNode(b.text));
+     }
+     const x=document.createElement("button");
+     x.type="button";x.setAttribute("aria-label","Cerrar anuncio");x.textContent="×";
+     x.style.cssText="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.22);border:0;color:#fff;width:26px;height:26px;border-radius:99px;font-size:18px;line-height:1;cursor:pointer";
+     x.addEventListener("click",()=>{bar.remove();try{sessionStorage.setItem("ss_banner_closed",b.text)}catch(e){}});
+     bar.appendChild(x);
+     document.body.prepend(bar);
+    }
+   }
+  }catch(e){}finally{if(tm)clearTimeout(tm)}
+ })();
  for(const el of document.querySelectorAll("[data-descarga]")){const a=cfg.apps.find(x=>x.id===el.dataset.descarga);if(a&&a.descarga){el.href=a.descarga;el.removeAttribute("aria-disabled");if(!el.querySelector(".btn-sub")){const t=(el.querySelector(".btn-txt")?el.querySelector(".btn-txt").textContent:el.textContent).trim()||"⬇ Descargar";el.classList.add("btn-prueba");el.innerHTML='<span class="btn-txt">'+t+'</span><span class="btn-sub">Prueba gratis de 7 días · después comprás si te gusta</span>'}}}
  if(cfg.contacto&&cfg.contacto.email)for(const el of document.querySelectorAll("[data-email]")){el.href="mailto:"+cfg.contacto.email;el.textContent=cfg.contacto.email;el.parentElement.hidden=false}
  if(/gracias\.html$/.test(location.pathname.replace(/\/+$/,""))){
