@@ -450,6 +450,36 @@
       ],
       "venta": true,
       "descarga": "https://github.com/nachosumo-droid/apps/releases/download/sumonivel-v1.0.0-web/SumoNivel-1.0.0-web.apk"
+    },
+    {
+      "id": "sumohabits",
+      "nombre": "SumoHábitos",
+      "precioARS": 1999,
+      "paquetes": [
+        "ar.nacho.sumohabits.web"
+      ],
+      "venta": true,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/sumohabits-v1.0.1-web/SumoHabits-1.0.1-web.apk"
+    },
+    {
+      "id": "lumawalls",
+      "nombre": "LumaWalls",
+      "precioARS": 1999,
+      "paquetes": [
+        "ar.nacho.lumawalls.web"
+      ],
+      "venta": true,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/lumawalls-v1.0.2-web/LumaWalls-1.0.2-web.apk"
+    },
+    {
+      "id": "grainpop-cam",
+      "nombre": "GrainPop Cam",
+      "precioARS": 1999,
+      "paquetes": [
+        "ar.nacho.grainpop.web"
+      ],
+      "venta": true,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/grainpop-cam-v1.0.1-web/GrainPopCam-1.0.1-web.apk"
     }
   ]
 }
