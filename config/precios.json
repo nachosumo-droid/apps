@@ -52,13 +52,14 @@
     {
       "id": "truco-argento",
       "nombre": "Truco Argento",
-      "precioARS": 3999,
+      "precioARS": 0,
       "paquetes": [
         "ar.nacho.truco",
         "ar.nacho.truco.web"
       ],
-      "venta": true,
-      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/truco-argento-v1.4.1-web/TrucoArgento-1.4.1-web.apk"
+      "venta": false,
+      "descarga": "https://github.com/nachosumo-droid/apps/releases/download/truco-argento-v1.4.6-web/TrucoArgento-1.4.6-web.apk",
+      "gratis": true
     },
     {
       "id": "sumodos",
