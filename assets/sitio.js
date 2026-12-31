@@ -166,7 +166,7 @@
     let canal="";
     try{const g=JSON.parse(localStorage.getItem("ss_ref")||"null");if(g&&g.r)canal=g.r}catch(e){}
     try{localStorage.setItem("ss_checkout",JSON.stringify({app:pkg,device_id:dev,id:a.id,t:Date.now()}))}catch(e){}
-    const r=await fetch(srv+"/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(canal?{app:pkg,device_id:dev,ref:canal}:{app:pkg,device_id:dev})});
+    const r=await fetch(srv+"/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(canal?{app:pkg,device_id:dev,ref:canal,origen:"web"}:{app:pkg,device_id:dev,origen:"web"})});
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.init_point){location.href=d.init_point;return}
     aviso(d.mensaje||"No se pudo abrir Mercado Pago. Tocá «Probar de nuevo» o comprá desde la app en «Activar». Si sigue fallando, escribinos desde Contacto.", true);

@@ -31,7 +31,7 @@
     {
       "id": "iptv-publico",
       "nombre": "IPTV Público",
-      "precioARS": 5999,
+      "precioARS": 7999,
       "paquetes": [
         "ar.publiciptv.player"
       ],
