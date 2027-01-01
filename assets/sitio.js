@@ -28,7 +28,25 @@
  }
  const fmt=n=>"$ "+Number(n).toLocaleString("es-AR")+" ARS";
  const fmtShort=n=>"$ "+Number(n).toLocaleString("es-AR");
+ const promosLauncher={"launcher-tv":{antes:12999,precio:5999},"launcher-tv-lite":{antes:9999,precio:4999}};
+ const promoLauncherHtml=(id)=>{
+  const p=promosLauncher[id];
+  const old="$"+p.antes.toLocaleString("es-AR");
+  return '<strong class="promo-launcher-nuevo" style="color:'+'#ff7849'+'">'+fmt(p.precio)+'</strong> <s class="promo-launcher-antes" style="opacity:.72;font-weight:500;font-size:.85em;margin-left:4px">antes '+old+'</s> <span class="promo-launcher-etiqueta" style="display:inline-block;background:#e84830;color:#fff;font-size:11px;line-height:1.4;font-weight:700;padding:2px 7px;border-radius:8px;vertical-align:middle;margin:2px 0">Promo de lanzamiento hasta el 8/1</span>';
+ };
  const pintarPrecio=(el,baseARS,live)=>{
+  const id=el.dataset.precio;
+  const promo=promosLauncher[id];
+  if(promo){
+   const coincide=live
+    ? (live.promo_active&&Number(live.promo_price_ars)===promo.precio&&(!Number(live.price_ars)||Number(live.price_ars)===promo.antes))
+    : Number(baseARS)===promo.precio;
+   if(coincide){
+    el.innerHTML=promoLauncherHtml(id)+' <small>pago único</small>';
+    if(el.closest("[data-comprar]"))el.querySelector(".promo-launcher-nuevo").style.color="inherit";
+    return;
+   }
+  }
   const normal=(live&&Number(live.price_ars)>0)?Number(live.price_ars):Number(baseARS);
   if(live&&live.promo_active&&Number(live.promo_price_ars)>0){
    const badge=(live.badge||"OFERTA").replace(/[<>&"]/g,"");
