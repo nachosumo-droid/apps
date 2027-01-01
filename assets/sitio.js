@@ -32,7 +32,7 @@
  const promoLauncherHtml=(id)=>{
   const p=promosLauncher[id];
   const old="$"+p.antes.toLocaleString("es-AR");
-  return '<strong class="promo-launcher-nuevo" style="color:'+'#ff7849'+'">'+fmt(p.precio)+'</strong> <s class="promo-launcher-antes" style="opacity:.72;font-weight:500;font-size:.85em;margin-left:4px">antes '+old+'</s> <span class="promo-launcher-etiqueta" style="display:inline-block;background:#e84830;color:#fff;font-size:11px;line-height:1.4;font-weight:700;padding:2px 7px;border-radius:8px;vertical-align:middle;margin:2px 0">Promo de lanzamiento hasta el 8/1</span>';
+  return '<strong class="promo-launcher-nuevo" style="color:'+'#ff7849'+'">'+fmt(p.precio)+'</strong> <s class="promo-launcher-antes" style="opacity:.72;font-weight:500;font-size:.85em;margin-left:4px">antes '+old+'</s> <span class="promo-launcher-etiqueta" style="display:inline-block;background:#e84830;color:#fff;font-size:11px;line-height:1.4;font-weight:700;padding:2px 7px;border-radius:8px;vertical-align:middle;margin:2px 0">Promo de lanzamiento hasta el 8 de enero</span>';
  };
  const pintarPrecio=(el,baseARS,live)=>{
   const id=el.dataset.precio;
